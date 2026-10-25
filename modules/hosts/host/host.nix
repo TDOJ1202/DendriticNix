@@ -7,6 +7,7 @@
     modules = with self.nixosModules; [
       hostConfiguration
       system
+      zsh
     ];
   };
 }
