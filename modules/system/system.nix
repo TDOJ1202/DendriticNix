@@ -4,6 +4,7 @@
       user
       networking
       bootloader
+      imports
     ];
   in {
     imports = modules;
