@@ -8,6 +8,7 @@
       hostConfiguration
       system
       zsh
+      git
     ];
   };
 }
