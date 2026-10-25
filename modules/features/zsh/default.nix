@@ -16,8 +16,10 @@
 
     programs.zsh = {
       enable = true;
+      enableSyntaxHighlighting = true;
     };
   });
+
   perSystem = {
     pkgs,
     lib,
@@ -27,7 +29,7 @@
       inherit pkgs;
 
       zshAliases = {
-        vi = lib.getExe pkgs.vim;
+        vi = lib.getExe pkgs.neovim;
         cat = lib.getExe pkgs.bat;
       };
     };
