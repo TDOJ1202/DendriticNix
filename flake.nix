@@ -1,5 +1,4 @@
 {
-
   description = "Dedritic nix";
 
   inputs = {
@@ -8,7 +7,13 @@
 
     flake-parts.url = "github:hercules-ci/flake-parts";
     import-tree.url = "github:vic/import-tree";
+
+    # Nix Wrapper Modules
+    wrappers.url = "github:nix-community/nix-wrapper-modules";
   };
 
-  outputs = inputs: inputs.flake-parts.lib.mkFlake { inherit inputs; } (inputs.import-tree ./modules);
+  outputs = inputs:
+    inputs.flake-parts.lib.mkFlake {
+      inherit inputs;
+    } (inputs.import-tree ./modules);
 }
