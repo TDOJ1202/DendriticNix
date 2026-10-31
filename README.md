@@ -12,5 +12,5 @@ and add `nix.settings.experimental-features = [ "nix-command" "flakes" ];`
 `sudo nixos-rebuild switch --impure --flake .`
 
 #### Build from remote
-`sudo nixos-rebuild switch --impure --flake "git+https://github.com/TDOJ1202/DendriticNix.git`
+`sudo nixos-rebuild switch --impure --flake "git+https://github.com/TDOJ1202/DendriticNix.git"`
 
