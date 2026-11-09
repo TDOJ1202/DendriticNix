@@ -4,8 +4,22 @@
       user
       bootloader
       imports
+      nix
+      locale
     ];
   in {
     imports = modules;
+
+    services = {
+      openssh.enable = true;
+    };
+
+    environment.systemPackages = with pkgs; [
+      vim
+      unzip
+      wget
+    ];
+
+    system.stateVersion = "25.05";
   };
 }
