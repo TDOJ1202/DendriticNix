@@ -7,6 +7,7 @@
     modules = with self.nixosModules; [
       core
       sddm
+      sddm-autologin
       networking
       audio
       KDE
