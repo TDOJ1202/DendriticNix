@@ -23,5 +23,7 @@
         gamescope
       ];
     };
+
+    services.resolved.enable = true;
   });
 }

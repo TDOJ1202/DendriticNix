@@ -3,7 +3,7 @@
     networking = {
       networkmanager = {
         enable = true;
-        dns = "none";
+        # dns = "none";
       };
 
       nameservers = [
