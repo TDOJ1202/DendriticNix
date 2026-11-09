@@ -9,8 +9,10 @@
     ...
   }: {
     time.timeZone = "Europe/London";
+
     i18n = {
       defaultLocale = "en_GB.UTF-8";
+
       extraLocaleSettings = {
         LC_ADDRESS = "en_GB.UTF-8";
         LC_IDENTIFICATION = "en_GB.UTF-8";
@@ -23,10 +25,12 @@
         LC_TIME = "en_GB.UTF-8";
       };
     };
+
     services.xserver.xkb = {
       layout = "gb";
       variant = "";
     };
+
     console.keyMap = "uk";
   };
 }
