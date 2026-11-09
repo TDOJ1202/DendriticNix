@@ -13,6 +13,7 @@
       gaming
       vesktop
       development
+      bottles
     ];
   };
 }
