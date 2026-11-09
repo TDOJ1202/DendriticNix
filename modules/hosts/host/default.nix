@@ -7,11 +7,9 @@
     modules = with self.nixosModules; [
       hostConfiguration
       zsh
-      git
       amdDrivers
       desktop
       gaming
-      vesktop
       development
       bottles
     ];

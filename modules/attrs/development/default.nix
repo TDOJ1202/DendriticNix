@@ -5,7 +5,7 @@
 }: {
   flake.nixosModules.development = moduleWithSystem ({pkgs, ...}: let
     modules = with self.nixosModules; [
-      nvim
+      git
     ];
   in {
     imports = modules;

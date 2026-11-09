@@ -3,11 +3,25 @@
   moduleWithSystem,
   ...
 }: {
-  flake.nixosModules.gaming = moduleWithSystem ({...}: let
+  flake.nixosModules.gaming = moduleWithSystem ({pkgs, ...}: let
     modules = with self.nixosModules; [
-      steam
+      vesktop
     ];
   in {
     imports = modules;
+
+    programs.steam = {
+      enable = true;
+
+      gamescopeSession.enable = true;
+
+      extraCompatPackages = with pkgs; [
+        proton-ge-bin
+      ];
+
+      extraPackages = with pkgs; [
+        gamescope
+      ];
+    };
   });
 }

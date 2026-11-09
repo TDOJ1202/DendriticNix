@@ -8,6 +8,7 @@
       (bottles.override {
         removeWarningPopup = true;
       })
+
       wineWow64Packages.stable
       winetricks
       wine
