@@ -14,5 +14,9 @@
     ];
   in {
     imports = modules;
+
+    fonts.packages = with pkgs; [
+      nerd-fonts.jetbrains-mono
+    ];
   });
 }
