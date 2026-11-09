@@ -6,6 +6,7 @@
   flake.nixosModules.gaming = moduleWithSystem ({pkgs, ...}: let
     modules = with self.nixosModules; [
       osu
+      opentabletdriver
     ];
   in {
     imports = modules;
