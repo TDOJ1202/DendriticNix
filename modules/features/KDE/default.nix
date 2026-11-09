@@ -21,6 +21,7 @@
       kdePackages.kwalletmanager
       obsidian
       btop
+      alacritty
     ];
 
     programs.firefox.enable = true;
