@@ -7,6 +7,7 @@
     modules = with self.nixosModules; [
       git
       lazygit
+      nvim
     ];
   in {
     imports = modules;

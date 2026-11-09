@@ -16,20 +16,24 @@
 
     programs.zsh = {
       enable = true;
+      enableCompletion = true;
+      enableBashCompletion = true;
+      autosuggestions.enable = true;
       syntaxHighlighting.enable = true;
     };
   });
 
-  perSystem = {
+  perSystem = { 
     pkgs,
     lib,
+    self',
     ...
   }: {
     packages.zsh = inputs.wrappers.wrappers.zsh.wrap {
       inherit pkgs;
 
       zshAliases = {
-        vi = lib.getExe pkgs.neovim;
+        vi = lib.getExe self'.packages.nvim;
         cat = lib.getExe pkgs.bat;
         nrs = "sudo nixos-rebuild switch --impure --flake .";
         lg = "lazygit";
