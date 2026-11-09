@@ -4,15 +4,18 @@
       loader = {
         # Set bootloader timeout
         timeout = 2;
+
         efi = {
           # Enable efi var mutation
           canTouchEfiVariables = true;
         };
+
         # Enable grub
         grub = {
           efiSupport = true;
           # Fix resolution issues
           device = "nodev";
+          theme = pkgs.catppuccin-grub;
         };
       };
 
