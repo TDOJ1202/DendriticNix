@@ -5,6 +5,7 @@
 }: {
   flake.nixosModules.gaming = moduleWithSystem ({pkgs, ...}: let
     modules = with self.nixosModules; [
+      osu
     ];
   in {
     imports = modules;
