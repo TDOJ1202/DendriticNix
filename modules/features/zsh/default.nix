@@ -32,6 +32,7 @@
         vi = lib.getExe pkgs.neovim;
         cat = lib.getExe pkgs.bat;
         nrs = "sudo nixos-rebuild switch --impure --flake .";
+        lg = "lazygit";
       };
     };
   };

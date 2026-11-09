@@ -6,6 +6,7 @@
   flake.nixosModules.development = moduleWithSystem ({pkgs, ...}: let
     modules = with self.nixosModules; [
       git
+      lazygit
     ];
   in {
     imports = modules;
