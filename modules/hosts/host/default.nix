@@ -10,6 +10,9 @@
       git
       amdDrivers
       desktop
+      gaming
+      vesktop
+      development
     ];
   };
 }
