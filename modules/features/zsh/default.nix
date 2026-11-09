@@ -23,7 +23,7 @@
     };
   });
 
-  perSystem = { 
+  perSystem = {
     pkgs,
     lib,
     self',
@@ -36,6 +36,7 @@
         vi = lib.getExe self'.packages.nvim;
         cat = lib.getExe pkgs.bat;
         nrs = "sudo nixos-rebuild switch --impure --flake .";
+        nfu = "nix flake update";
         lg = "lazygit";
       };
     };
