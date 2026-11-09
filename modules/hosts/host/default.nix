@@ -9,6 +9,7 @@
       system
       zsh
       git
+      networking
     ];
   };
 }
