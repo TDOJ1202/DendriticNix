@@ -6,10 +6,11 @@
   flake.nixosConfigurations.host = inputs.nixpkgs.lib.nixosSystem {
     modules = with self.nixosModules; [
       hostConfiguration
-      system
+      core
       zsh
       git
       networking
+      amdDrivers
     ];
   };
 }
