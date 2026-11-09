@@ -22,6 +22,7 @@
       obsidian
       btop
       alacritty
+			vesktop
     ];
 
     programs.firefox.enable = true;

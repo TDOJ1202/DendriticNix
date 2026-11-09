@@ -5,7 +5,6 @@
 }: {
   flake.nixosModules.gaming = moduleWithSystem ({pkgs, ...}: let
     modules = with self.nixosModules; [
-      # vesktop
     ];
   in {
     imports = modules;
