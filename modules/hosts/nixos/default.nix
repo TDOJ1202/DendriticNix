@@ -3,7 +3,7 @@
   self,
   ...
 }: {
-  flake.nixosConfigurations.host = inputs.nixpkgs.lib.nixosSystem {
+  flake.nixosConfigurations.nixos = inputs.nixpkgs.lib.nixosSystem {
     modules = with self.nixosModules; [
       hostConfiguration
       zsh
