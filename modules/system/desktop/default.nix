@@ -10,6 +10,7 @@
       networking
       audio
       KDE
+      onePassword
     ];
   in {
     imports = modules;
