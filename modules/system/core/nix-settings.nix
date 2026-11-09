@@ -8,8 +8,8 @@
   flake.nixosModules.nix = {...}: {
     nix = {
       settings = {
-        cores = 16;
-        trusted-users = ["root" "user01"];
+        # cores = 16;
+        trusted-users = ["root" "tdoj"];
         download-buffer-size = 524288000;
         experimental-features = [
           "nix-command"
