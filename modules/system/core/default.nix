@@ -1,5 +1,5 @@
 {self, ...}: {
-  flake.nixosModules.system = {pkgs, ...}: let
+  flake.nixosModules.core = {pkgs, ...}: let
     modules = with self.nixosModules; [
       user
       bootloader
