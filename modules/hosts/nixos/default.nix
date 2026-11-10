@@ -12,6 +12,7 @@
       gaming
       development
       bottles
+      obs-studio
     ];
   };
 }
