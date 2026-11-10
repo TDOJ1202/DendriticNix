@@ -12,7 +12,9 @@
       playerctl
       pavucontrol
       pulseaudioFull
+      easyeffects
     ];
+
     services.pulseaudio.enable = false;
     security.rtkit.enable = true;
 
