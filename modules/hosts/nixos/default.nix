@@ -13,6 +13,7 @@
       development
       bottles
       obs-studio
+      gparted
     ];
   };
 }
