@@ -6,6 +6,7 @@
       imports
       nix
       locale
+      hardware
     ];
   in {
     imports = modules;

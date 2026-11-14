@@ -7,7 +7,7 @@
     modules = with self.nixosModules; [
       osu
       opentabletdriver
-			prism
+      prism
     ];
   in {
     imports = modules;
