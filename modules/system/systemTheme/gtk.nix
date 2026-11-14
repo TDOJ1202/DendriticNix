@@ -21,6 +21,7 @@
         accent = "mauve";
       })
     ];
+
     programs = {
       xfconf.enable = true;
       dconf = {

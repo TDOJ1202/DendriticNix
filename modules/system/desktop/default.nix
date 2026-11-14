@@ -11,6 +11,7 @@
       audio
       KDE
       onePassword
+      systemTheme
     ];
   in {
     imports = modules;
