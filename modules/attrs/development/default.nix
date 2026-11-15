@@ -14,5 +14,7 @@
     environment.systemPackages = with pkgs; [
       opencode
     ];
+
+    services.flatpak.enable = true;
   });
 }
