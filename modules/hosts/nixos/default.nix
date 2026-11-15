@@ -14,6 +14,7 @@
       bottles
       obs-studio
       gparted
+      flatpak
     ];
   };
 }

@@ -14,6 +14,9 @@
     wrappers.url = "github:nix-community/nix-wrapper-modules";
 
     nvim.url = "git+https://git.voidarc.co.uk/voidarc/nvim";
+
+    # flatpak
+    nix-flatpak.url = "github:gmodena/nix-flatpak/";
   };
 
   outputs = inputs:

@@ -18,7 +18,5 @@
     environment.systemPackages = [
       unstablePkgs.opencode
     ];
-
-    services.flatpak.enable = true;
   });
 }
