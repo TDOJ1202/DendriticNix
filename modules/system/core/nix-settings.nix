@@ -3,6 +3,7 @@
     _module.args = {
       unstablePkgs = import inputs.nixpkgs-unstable {
         inherit system;
+        config.allowUnfree = true;
       };
 
       unfreePkgs = import inputs.nixpkgs {
