@@ -4,6 +4,7 @@
   inputs = {
     # Main nixpkgs
     nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
+    nixpkgs-unstable.url = "github:nixos/nixpkgs/nixpkgs-unstable";
 
     # Nixparts and vital import tree
     flake-parts.url = "github:hercules-ci/flake-parts";

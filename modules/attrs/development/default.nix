@@ -3,7 +3,11 @@
   moduleWithSystem,
   ...
 }: {
-  flake.nixosModules.development = moduleWithSystem ({pkgs, ...}: let
+  flake.nixosModules.development = moduleWithSystem ({
+    pkgs,
+    unstablePkgs,
+    ...
+  }: let
     modules = with self.nixosModules; [
       git
       lazygit
@@ -11,8 +15,8 @@
     ];
   in {
     imports = modules;
-    environment.systemPackages = with pkgs; [
-      opencode
+    environment.systemPackages = [
+      unstablePkgs.opencode
     ];
 
     services.flatpak.enable = true;

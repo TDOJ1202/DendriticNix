@@ -1,8 +1,14 @@
 {inputs, ...}: {
   perSystem = {system, ...}: {
-    _module.args.unfreePkgs = import inputs.nixpkgs {
-      inherit system;
-      config.allowUnfree = true;
+    _module.args = {
+      unstablePkgs = import inputs.nixpkgs-unstable {
+        inherit system;
+      };
+
+      unfreePkgs = import inputs.nixpkgs {
+        inherit system;
+        config.allowUnfree = true;
+      };
     };
   };
   flake.nixosModules.nix = {...}: {
