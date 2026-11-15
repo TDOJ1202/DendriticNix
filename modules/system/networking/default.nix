@@ -8,7 +8,6 @@
 
       nameservers = [
         "192.168.40.6"
-        "9.9.9.9"
       ];
 
       firewall.enable = false;
