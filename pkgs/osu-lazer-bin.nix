@@ -8,25 +8,27 @@
   appimageTools,
   makeWrapper,
   nativeWayland ? false,
-}:
-
-let
+}: let
   pname = "osu-lazer-bin";
-  version = "2026.1115.0";
+  version = "2026.1117.0";
 
   src =
     {
+      # Not up-to-date
       aarch64-darwin = fetchzip {
         url = "https://github.com/ppy/osu/releases/download/${version}-lazer/osu.app.Apple.Silicon.zip";
         hash = "sha256-WCvQ4Hn0p5c8pjCx3Vt9JrL8EJ9K8+uf3Se1ZL5XxEs=";
         stripRoot = false;
       };
+      # Latest version
       x86_64-linux = fetchurl {
         url = "https://github.com/ppy/osu/releases/download/${version}-lazer/osu.AppImage";
-        hash = "sha256-ROqHd7gjAHqg7bibdOF/V7BpiomsAXdH9ysBE1Me754=";
+        hash = "sha256-TrvLW1gcA28WeFUAr1yNE60ebZMZb9Nr6PJFwqDqHS0=";
       };
     }
-    .${stdenvNoCC.system} or (throw "osu-lazer-bin: ${stdenvNoCC.system} is unsupported.");
+    .${
+      stdenvNoCC.system
+    } or (throw "osu-lazer-bin: ${stdenvNoCC.system} is unsupported.");
 
   meta = {
     description = "Rhythm is just a *click* away (AppImage version for score submission and multiplayer, and binary distribution for Darwin systems)";
@@ -37,7 +39,7 @@ let
       cc-by-nc-40
       unfreeRedistributable # osu-framework contains libbass.so in repository
     ];
-    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+    sourceProvenance = with lib.sourceTypes; [binaryNativeCode];
     maintainers = with lib.maintainers; [
       gepbird
       stepbrobd
@@ -50,49 +52,48 @@ let
     ];
   };
 in
-if stdenvNoCC.hostPlatform.isDarwin then
-  stdenvNoCC.mkDerivation {
-    inherit
-      pname
-      version
-      src
-      meta
-      ;
+  if stdenvNoCC.hostPlatform.isDarwin
+  then
+    stdenvNoCC.mkDerivation {
+      inherit
+        pname
+        version
+        src
+        meta
+        ;
 
-    nativeBuildInputs = [ makeWrapper ];
+      nativeBuildInputs = [makeWrapper];
 
-    installPhase = ''
-      runHook preInstall
-      OSU_WRAPPER="$out/Applications/osu!.app/Contents"
-      OSU_CONTENTS="osu!.app/Contents"
-      mkdir -p "$OSU_WRAPPER/MacOS"
-      cp -r "$OSU_CONTENTS/Info.plist" "$OSU_CONTENTS/Resources" "$OSU_WRAPPER"
-      cp -r "osu!.app" "$OSU_WRAPPER/Resources/osu-wrapped.app"
-      makeWrapper "$OSU_WRAPPER/Resources/osu-wrapped.app/Contents/MacOS/osu!" "$OSU_WRAPPER/MacOS/osu!" --set OSU_EXTERNAL_UPDATE_PROVIDER 1
-      runHook postInstall
-    '';
-  }
-else
-  appimageTools.wrapType2 {
-    inherit
-      pname
-      version
-      src
-      meta
-      ;
+      installPhase = ''
+        runHook preInstall
+        OSU_WRAPPER="$out/Applications/osu!.app/Contents"
+        OSU_CONTENTS="osu!.app/Contents"
+        mkdir -p "$OSU_WRAPPER/MacOS"
+        cp -r "$OSU_CONTENTS/Info.plist" "$OSU_CONTENTS/Resources" "$OSU_WRAPPER"
+        cp -r "osu!.app" "$OSU_WRAPPER/Resources/osu-wrapped.app"
+        makeWrapper "$OSU_WRAPPER/Resources/osu-wrapped.app/Contents/MacOS/osu!" "$OSU_WRAPPER/MacOS/osu!" --set OSU_EXTERNAL_UPDATE_PROVIDER 1
+        runHook postInstall
+      '';
+    }
+  else
+    appimageTools.wrapType2 {
+      inherit
+        pname
+        version
+        src
+        meta
+        ;
 
-    extraPkgs = pkgs: with pkgs; [ icu ];
+      extraPkgs = pkgs: with pkgs; [icu];
 
-    # fix OpenGL renderer on nvidia + wayland
-    extraBwrapArgs = [
-      "--ro-bind-try /etc/egl/egl_external_platform.d /etc/egl/egl_external_platform.d"
-    ];
+      # fix OpenGL renderer on nvidia + wayland
+      extraBwrapArgs = [
+        "--ro-bind-try /etc/egl/egl_external_platform.d /etc/egl/egl_external_platform.d"
+      ];
 
-    extraInstallCommands =
-      let
-        contents = appimageTools.extract { inherit pname version src; };
-      in
-      ''
+      extraInstallCommands = let
+        contents = appimageTools.extract {inherit pname version src;};
+      in ''
         . ${makeWrapper}/nix-support/setup-hook
         mv -v $out/bin/${pname} $out/bin/osu!
 
@@ -105,4 +106,4 @@ else
           install -D ${contents}/osu.png $out/share/icons/hicolor/''${i}x$i/apps/osu.png
         done
       '';
-  }
+    }

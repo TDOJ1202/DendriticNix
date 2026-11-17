@@ -24,14 +24,13 @@
     sourceProvenance = with lib.sourceTypes; [binaryNativeCode];
   };
 in
-appimageTools.wrapType2 {
-  inherit pname version src meta;
+  appimageTools.wrapType2 {
+    inherit pname version src meta;
 
-  # The bundled C helpers link against libpipewire-0.3 from the host.
-  extraPkgs = pkgs: [pkgs.pipewire];
+    extraPkgs = pkgs: [pkgs.pipewire];
 
-  extraInstallCommands = ''
-    install -m 444 -D ${contents}/io.github.petlucy.viizeymix.desktop -t $out/share/applications
-    install -m 444 -D ${contents}/io.github.petlucy.viizeymix.svg -t $out/share/icons/hicolor/scalable/apps
-  '';
-}
+    extraInstallCommands = ''
+      install -m 444 -D ${contents}/io.github.petlucy.viizeymix.desktop -t $out/share/applications
+      install -m 444 -D ${contents}/io.github.petlucy.viizeymix.svg -t $out/share/icons/hicolor/scalable/apps
+    '';
+  }
