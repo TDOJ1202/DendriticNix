@@ -19,10 +19,11 @@
       kdePackages.kwallet
       kdePackages.kwallet-pam
       kdePackages.kwalletmanager
+      kdePackages.dragon
       obsidian
       btop
       alacritty
-			vesktop
+      vesktop
     ];
 
     programs.firefox.enable = true;
