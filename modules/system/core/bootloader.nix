@@ -3,7 +3,7 @@
     boot = {
       loader = {
         # Set bootloader timeout
-        timeout = 2;
+        timeout = 5;
 
         efi = {
           # Enable efi var mutation
@@ -13,6 +13,7 @@
         # Enable grub
         grub = {
           efiSupport = true;
+
           # Fix resolution issues
           device = "nodev";
           theme = pkgs.catppuccin-grub;
