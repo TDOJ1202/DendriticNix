@@ -6,10 +6,6 @@
         # dns = "none";
       };
 
-      nameservers = [
-        "192.168.40.6"
-      ];
-
       firewall.enable = false;
     };
 
