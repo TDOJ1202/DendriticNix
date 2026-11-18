@@ -19,6 +19,17 @@
           theme = pkgs.catppuccin-grub;
         };
       };
+      plymouth = {
+        enable = true;
+
+        theme = "catppuccin-mocha";
+        themePackages = with pkgs; [
+          # By default we would install all themes
+          (catppuccin-plymouth.override {
+            variant = "mocha";
+          })
+        ];
+      };
 
       # Set kernel to latest available version
       kernelPackages = pkgs.linuxPackages_latest;
