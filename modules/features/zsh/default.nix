@@ -39,6 +39,12 @@
         nfu = "nix flake update";
         lg = "lazygit";
       };
+
+      # Sets ctrl+ArrowKey to move left/right respectively
+      zshrc.content = ''
+        				bindkey "^[[1;5D" backward-word
+                bindkey "^[[1;5C" forward-word
+      '';
     };
   };
 }
