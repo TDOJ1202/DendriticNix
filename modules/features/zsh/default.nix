@@ -33,8 +33,10 @@
       inherit pkgs;
 
       zshAliases = {
+        ls = "${lib.getExe pkgs.lsd} -l";
         vi = lib.getExe self'.packages.nvim;
         cat = lib.getExe pkgs.bat;
+        man = "man -P \"${lib.getExe pkgs.bat} -p\"";
         nrs = "sudo nixos-rebuild switch --impure --flake .";
         nfu = "nix flake update";
         lg = "lazygit";
