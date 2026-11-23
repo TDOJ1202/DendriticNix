@@ -24,6 +24,11 @@
       btop
       alacritty
       vesktop
+
+      # File manager
+      nemo
+      smbclient-ng
+      gvfs
     ];
 
     programs.firefox.enable = true;
