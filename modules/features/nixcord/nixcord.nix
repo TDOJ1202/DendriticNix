@@ -30,6 +30,10 @@
           showNavigationButtons = true;
         };
       };
+
+      config.themes.myTheme = ./Theme.css;
+
+      config.enabledThemes = ["myTheme.css"];
     };
   };
 }
