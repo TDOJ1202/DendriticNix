@@ -17,23 +17,25 @@
       discord.enable = false;
       vesktop.enable = true;
 
-      config.plugins = {
-        crashHandler.enable = true;
-        volumeBooster.enable = true;
-        gameActivityToggle.enable = true;
-        readAllNotificationsButton.enable = true;
-        webScreenShareFixes.enable = true;
+      config = {
+        plugins = {
+          crashHandler.enable = true;
+          volumeBooster.enable = true;
+          gameActivityToggle.enable = true;
+          readAllNotificationsButton.enable = true;
+          webScreenShareFixes.enable = true;
 
-        webKeybinds = {
-          enable = true;
-          overrideCommonKeybinds = true;
-          showNavigationButtons = true;
+          webKeybinds = {
+            enable = true;
+            overrideCommonKeybinds = true;
+            showNavigationButtons = true;
+          };
         };
+
+        themes.myTheme = ./Theme.css;
+
+        enabledThemes = ["myTheme.css"];
       };
-
-      config.themes.myTheme = ./Theme.css;
-
-      config.enabledThemes = ["myTheme.css"];
     };
   };
 }
