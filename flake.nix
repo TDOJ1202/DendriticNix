@@ -17,6 +17,9 @@
 
     # flatpak
     nix-flatpak.url = "github:gmodena/nix-flatpak/";
+
+    # Discord
+    nixcord.url = "github:4evy/nixcord";
   };
 
   outputs = inputs:

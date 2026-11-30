@@ -12,6 +12,7 @@
       KDE
       onePassword
       systemTheme
+      vesktop
     ];
   in {
     imports = modules;

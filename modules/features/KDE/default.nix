@@ -23,7 +23,6 @@
       obsidian
       btop
       alacritty
-      vesktop
 
       # File manager
       nemo
