@@ -33,7 +33,6 @@
         };
 
         themes.myTheme = ./Theme.css;
-
         enabledThemes = ["myTheme.css"];
       };
     };
