@@ -15,8 +15,9 @@
     ];
   in {
     imports = modules;
-    environment.systemPackages = [
+    environment.systemPackages = with pkgs; [
       unstablePkgs.opencode
+      gearlever
     ];
   });
 }
