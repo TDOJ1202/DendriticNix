@@ -15,6 +15,7 @@
       obs-studio
       gparted
       flatpak
+      wooting
     ];
   };
 }
