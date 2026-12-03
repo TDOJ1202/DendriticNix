@@ -5,12 +5,14 @@
 Open:
 `/etc/nixos/configuration.nix`
 
-and add `nix.settings.experimental-features = [ "nix-command" "flakes" ];`
+and add
 
-#### Local Clone, . is the directory containing flake.nix
+`nix.settings.experimental-features = [ "nix-command" "flakes" ];`
 
-`sudo nixos-rebuild switch --impure --flake .`
+#### Local Clone "." is the directory containing flake.nix
+
+`sudo nixos-rebuild switch --impure --flake . --sudo`
 
 #### Build from remote
 
-`sudo nixos-rebuild switch --impure --flake "git+https://github.com/TDOJ1202/DendriticNix.git"`
+`sudo nixos-rebuild switch --impure --flake "git+https://github.com/TDOJ1202/DendriticNix.git" --sudo`
