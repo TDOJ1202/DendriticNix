@@ -20,6 +20,10 @@
       enableBashCompletion = true;
       autosuggestions.enable = true;
       syntaxHighlighting.enable = true;
+
+      interactiveShellInit = ''
+        zstyle ':completion:*' matcher-list "" 'm:{a-zA-Z}={A-Za-z}' 'r:|=*' 'l:|=* r:|=*'
+      '';
     };
   });
 
@@ -44,8 +48,8 @@
 
       # Sets ctrl+ArrowKey to move left/right respectively
       zshrc.content = ''
-        				bindkey "^[[1;5D" backward-word
-                bindkey "^[[1;5C" forward-word
+        bindkey "^[[1;5D" backward-word
+        bindkey "^[[1;5C" forward-word
       '';
     };
   };
