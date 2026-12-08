@@ -36,6 +36,7 @@
           email = "white.harry2001@yahoo.co.uk";
           name = "tdoj";
         };
+        init.defaultBranch = "main";
 
         credential.helper = "store";
       };
