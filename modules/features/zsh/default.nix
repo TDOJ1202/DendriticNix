@@ -20,10 +20,6 @@
       enableBashCompletion = true;
       autosuggestions.enable = true;
       syntaxHighlighting.enable = true;
-
-      interactiveShellInit = ''
-        zstyle ':completion:*' matcher-list "" 'm:{a-zA-Z}={A-Za-z}' 'r:|=*' 'l:|=* r:|=*'
-      '';
     };
   });
 
@@ -50,6 +46,8 @@
       zshrc.content = ''
         bindkey "^[[1;5D" backward-word
         bindkey "^[[1;5C" forward-word
+        				setopt NO_CASE_GLOB
+
                 # Warp directory helper: `wd nix`, `wd nvim`, `wd servarr`
                 wd() {
                   case "$1" in
