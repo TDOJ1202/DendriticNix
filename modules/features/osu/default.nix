@@ -12,7 +12,7 @@
       # Local copy of the nixpkgs package
       # (pkgs.callPackage ../../../pkgs/osu-lazer-bin.nix {})
 
-      unstable.osu-lazer-bin
+      osu-lazer-bin
     ];
   };
 }
