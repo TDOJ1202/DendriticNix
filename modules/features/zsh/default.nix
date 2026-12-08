@@ -20,6 +20,16 @@
       enableBashCompletion = true;
       autosuggestions.enable = true;
       syntaxHighlighting.enable = true;
+
+      ohMyZsh = {
+        enable = true;
+
+        plugins = [
+          "wd"
+        ];
+
+        theme = "robbyrussell";
+      };
     };
 
     users.defaultUserShell = pkgs.zsh;
@@ -52,19 +62,6 @@
         				export EDITOR=nvim
 
         				setopt NO_CASE_GLOB
-
-                # Warp directory helper: `wd nix`, `wd nvim`, `wd servarr`
-                wd() {
-                  case "$1" in
-                    nix) cd ~/DendriticNix/ ;;
-                    nvim) cd ~/Projects/nvim/ ;;
-                    servarr) cd ~/Projects/Servarr/ ;;
-                    *)
-                      print -u2 "wd: unknown directory '$1'"
-                      return 1
-                      ;;
-                  esac
-                }
       '';
     };
   };
