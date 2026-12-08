@@ -50,6 +50,18 @@
       zshrc.content = ''
         bindkey "^[[1;5D" backward-word
         bindkey "^[[1;5C" forward-word
+                # Warp directory helper: `wd nix`, `wd nvim`, `wd servarr`
+                wd() {
+                  case "$1" in
+                    nix) cd ~/DendriticNix/ ;;
+                    nvim) cd ~/Projects/nvim/ ;;
+                    servarr) cd ~/Projects/Servarr/ ;;
+                    *)
+                      print -u2 "wd: unknown directory '$1'"
+                      return 1
+                      ;;
+                  esac
+                }
       '';
     };
   };
