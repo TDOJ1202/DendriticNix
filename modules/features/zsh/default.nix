@@ -21,6 +21,8 @@
       autosuggestions.enable = true;
       syntaxHighlighting.enable = true;
     };
+
+    users.defaultUserShell = pkgs.zsh;
   });
 
   perSystem = {
@@ -42,10 +44,13 @@
         lg = "lazygit";
       };
 
-      # Sets ctrl+ArrowKey to move left/right respectively
       zshrc.content = ''
-        bindkey "^[[1;5D" backward-word
-        bindkey "^[[1;5C" forward-word
+        				# Sets ctrl+ArrowKey to move left/right respectively
+                bindkey "^[[1;5D" backward-word
+                bindkey "^[[1;5C" forward-word
+
+        				export EDITOR=nvim
+
         				setopt NO_CASE_GLOB
 
                 # Warp directory helper: `wd nix`, `wd nvim`, `wd servarr`
