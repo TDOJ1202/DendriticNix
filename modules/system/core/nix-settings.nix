@@ -31,16 +31,10 @@
         options = "--delete-older-than 5d";
       };
     };
+
     nixpkgs = {
       config = {
         allowUnfree = true;
-        packageOverrides = pkgs: {
-          unstable = import inputs.nixpkgs-unstable {
-            config = {
-              allowUnfree = true;
-            };
-          };
-        };
       };
     };
   };
