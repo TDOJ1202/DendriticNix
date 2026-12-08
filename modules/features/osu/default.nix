@@ -9,9 +9,10 @@
     ...
   }: {
     environment.systemPackages = with pkgs; [
-      # Local copy of the nixpkgs package, bumped to 2026.1115.0 until
-      # nixpkgs 26.05/unstable catches up.
-      (pkgs.callPackage ../../../pkgs/osu-lazer-bin.nix {})
+      # Local copy of the nixpkgs package
+      # (pkgs.callPackage ../../../pkgs/osu-lazer-bin.nix {})
+
+      unstable.osu-lazer-bin
     ];
   };
 }
