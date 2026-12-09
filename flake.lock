@@ -255,11 +255,11 @@
         "wrappers": "wrappers"
       },
       "locked": {
-        "lastModified": 1796747884,
-        "narHash": "sha256-iOu+fT4is//nhrkDdbn5LUtYTOUMj+vFMiIOtlhijbA=",
+        "lastModified": 1796834152,
+        "narHash": "sha256-NUNvJoEfNK6tVCG9dnfp7o9FzQhbDqt5WrnYLejmCr4=",
         "owner": "TDOJ1202",
         "repo": "nvim",
-        "rev": "a76a9de739853ed512bb54bae23282a729714979",
+        "rev": "ad7e35be9b178fb87a451eaca7d590bcbd0d897c",
         "type": "github"
       },
       "original": {
