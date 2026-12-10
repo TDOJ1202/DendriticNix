@@ -9,6 +9,7 @@
       lutris
       heroic
       calibre
+      sops
     ];
   };
 }
