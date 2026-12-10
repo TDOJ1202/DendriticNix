@@ -11,9 +11,7 @@
   in {
     imports = modules;
 
-    services = {
-      openssh.enable = true;
-    };
+    services.openssh.enable = true;
 
     environment.systemPackages = with pkgs; [
       vim
