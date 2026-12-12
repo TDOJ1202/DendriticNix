@@ -19,6 +19,7 @@
           theme = pkgs.catppuccin-grub;
         };
       };
+
       plymouth = {
         enable = true;
 
@@ -30,6 +31,12 @@
           })
         ];
       };
+
+      # Disable PCIe ASPM due to networking issues
+      kernelParams = [
+        "pcie_aspm.policy=performance"
+        "pcie_port_pm=off"
+      ];
 
       # Set kernel to latest available version
       kernelPackages = pkgs.linuxPackages_latest;
