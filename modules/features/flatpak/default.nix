@@ -7,6 +7,7 @@
 
       packages = [
         "org.vinegarhq.Sober"
+        "com.overwolf.curseforge"
       ];
 
       # Optional, but recommended for Sober since it updates often:
